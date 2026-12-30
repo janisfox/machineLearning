@@ -38,6 +38,6 @@ local function predict(a, b)
 end
 
 print("\n"..predict(5, 3), 5, 3)
-print(predict(20, 93), 20, 39)
+print(predict(20, 39), 20, 39)
 print(predict(480, 689), 480, 689)
 print("\n"..div.w1, div.w2, div.b)
