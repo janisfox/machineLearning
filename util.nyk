@@ -1,0 +1,11 @@
+local util = {}
+
+function util.toLog(...)
+    local log = {}
+    for x, y in {...} do
+        log[x] = math.log(y)
+    end
+    return table.unpack(log)
+end
+
+return util

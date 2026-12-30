@@ -1,0 +1,25 @@
+local model = {}
+model.__index = model
+
+function model.new(rate: number)
+    local self = {
+        data = {},
+        w1 = 0, w2 = 0, b = 0,
+        rate = rate,
+    }
+    return setmetatable(self, model)
+end
+
+function model:train(a: number, b: number, c: number)
+    local guess = self:forward(a, b)
+    local err = guess - c
+    self.w1 = self.w1 - self.rate * err * a
+    self.w2 = self.w2 - self.rate * err * b
+    self.b = self.b - self.rate * err
+end
+
+function model:forward(a: number, b: number)
+    return a * self.w1 + b * self.w2 + self.b
+end
+
+return model

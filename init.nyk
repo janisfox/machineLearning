@@ -1,0 +1,43 @@
+local model = require("model")
+local util = require("util")
+local maths = require("data/maths")
+
+-- keep only the rows that have usable logs
+local dataset = {}
+for _, s in maths.division do
+    if s[1] ~= 0 and s[2] ~= 0 then
+        table.insert(dataset, {util.toLog(table.unpack(s))})
+    end
+end
+
+-- get the biggest input for the rate
+local biggest = 0
+for _, s in dataset do
+    biggest = math.max(biggest, s[1], s[2])
+end
+local rate = 1 / (2 * biggest * biggest + 1)
+
+-- create the model
+local div = model.new(rate)
+
+local iterations = 200000
+print(`STARTING LEARNING\n  {iterations} iterations\n  rate {rate}\n  {#dataset} dataset entries`)
+
+-- train the model on the dataset
+for i = 1, iterations do
+    for _, s in dataset do
+        div:train(table.unpack(s))
+    end
+end
+
+print("FINISHED LEARNING")
+
+-- test it
+local function predict(a, b)
+    return math.exp(div:forward(util.toLog(a, b)))
+end
+
+print("\n"..predict(5, 3), 5, 3)
+print(predict(20, 93), 20, 39)
+print(predict(480, 689), 480, 689)
+print("\n"..div.w1, div.w2, div.b)

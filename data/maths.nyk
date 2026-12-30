@@ -1,0 +1,37 @@
+local upTo = 100
+local data = {
+    addition = {},
+    subtraction = {},
+    multiplication = {},
+    division = {},
+}
+
+for i = 0, upTo do
+    table.insert(data.addition, {i,i,i+i})
+    table.insert(data.subtraction, {i,i,0})
+    table.insert(data.multiplication, {i,i,i*i})
+
+    if i ~= 0 then
+        table.insert(data.division, {i,i,1})
+    end
+
+    for j = 1, i do
+        local k = i-j
+
+        table.insert(data.addition, {i,k,i+k})
+        table.insert(data.addition, {k,i,i+k})
+
+        table.insert(data.subtraction, {i,k,i-k})
+        table.insert(data.subtraction, {k,i,k-i})
+
+        table.insert(data.multiplication, {i,k,i*k})
+        table.insert(data.multiplication, {k,i,i*k})
+
+        if i ~= 0 and j ~= 0 then
+            table.insert(data.division, {i,k,i/k})
+            table.insert(data.division, {k,i,k/i})
+        end
+    end
+end
+
+return data
