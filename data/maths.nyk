@@ -1,9 +1,9 @@
-local upTo = 100
+local upTo = 50
 local data = {
     addition = {},
     subtraction = {},
-    multiplication = {},
-    division = {},
+    multiplication = {useLog = true},
+    division = {useLog = true},
 }
 
 for i = 0, upTo do

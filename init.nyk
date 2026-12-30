@@ -3,10 +3,14 @@ local util = require("util")
 local maths = require("data/maths")
 
 -- keep only the rows that have usable logs
+local _d = maths.subtraction
 local dataset = {}
-for _, s in maths.division do
-    if s[1] ~= 0 and s[2] ~= 0 then
-        table.insert(dataset, {util.toLog(table.unpack(s))})
+for _, s in _d do
+    if type(s) == "table" then
+        if s[1] ~= 0 and s[2] ~= 0 then
+            local e = _d.useLog and {util.toLog(table.unpack(s))} or {table.unpack(s)}
+            table.insert(dataset, e)
+        end
     end
 end
 
@@ -20,7 +24,8 @@ local rate = 1 / (2 * biggest * biggest + 1)
 -- create the model
 local div = model.new(rate)
 
-local iterations = 200000
+local iterations = 50000
+local start = os.clock()
 print(`STARTING LEARNING\n  {iterations} iterations\n  rate {rate}\n  {#dataset} dataset entries`)
 
 -- train the model on the dataset
@@ -32,9 +37,15 @@ end
 
 print("FINISHED LEARNING")
 
+local ms = (os.clock() - start) * 1000
+print(("took %.2f ms"):format(ms))
+
 -- test it
 local function predict(a, b)
-    return math.exp(div:forward(util.toLog(a, b)))
+    if _d.useLog then
+        return math.exp(div:forward(util.toLog(a, b)))
+    end
+    return div:forward(a, b)
 end
 
 print("\n"..predict(5, 3), 5, 3)
